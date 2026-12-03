@@ -40,9 +40,9 @@
       background: transparent;
       border: 1px solid rgba(255,255,255,0.3);
       color: #d8c8ff;
-      padding: 4px 10px;
+      padding: 5px 10px;
       border-radius: 8px;
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       cursor: pointer;
     }
     h1 {
@@ -132,6 +132,12 @@
       line-height: 1.45;
       word-break: break-all;
     }
+    .msg-warn {
+      color: #fca5a5;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+      text-align: center;
+    }
     .hidden { display: none; }
   </style>
 </head>
@@ -142,55 +148,51 @@
         <span id="barAvatar">🔮</span>
         <span id="barName">Jogador</span>
       </div>
-      <button class="edit-btn" onclick="openAccountSetup()">Conta</button>
+      <button type="button" class="edit-btn" id="btnEditAccount">Conta</button>
     </div>
 
-    <!-- Tela 1: Conta -->
     <div id="setupScreen">
       <h1>✨ Sua Conta Aura</h1>
-      <p class="sub">Cria o teu perfil para guardar as tuas escolhas e desafiar os teus amigos.</p>
-      <input type="text" id="playerNameInput" placeholder="Escreve o teu nome ou nick..." maxlength="22" />
+      <p class="sub">Coloca o teu nick e escolhe o teu símbolo para entrares.</p>
+      <input type="text" id="playerNameInput" placeholder="Escreve o teu nick..." maxlength="22" />
+      <div id="nickError" class="msg-warn hidden">Escreve o teu nick antes de entrar!</div>
       <div class="avatars" id="avatarList">
-        <div class="avatar-opt selected" data-av="🔮">🔮</div>
-        <div class="avatar-opt" data-av="⚡">⚡</div>
-        <div class="avatar-opt" data-av="🔥">🔥</div>
-        <div class="avatar-opt" data-av="👑">👑</div>
-        <div class="avatar-opt" data-av="🐺">🐺</div>
+        <button type="button" class="avatar-opt selected" data-av="🔮">🔮</button>
+        <button type="button" class="avatar-opt" data-av="⚡">⚡</button>
+        <button type="button" class="avatar-opt" data-av="🔥">🔥</button>
+        <button type="button" class="avatar-opt" data-av="👑">👑</button>
+        <button type="button" class="avatar-opt" data-av="🐺">🐺</button>
       </div>
-      <button class="btn" onclick="saveAccount()">Entrar</button>
+      <button type="button" class="btn" id="btnSaveAccount">Entrar</button>
     </div>
 
-    <!-- Tela 2: Início -->
     <div id="homeScreen" class="hidden">
       <h1 id="welcomeTitle">Olá!</h1>
-      <p class="sub">Responde às perguntas, guarda as tuas escolhas e gera um link para os amigos tentarem adivinhar!</p>
+      <p class="sub">Responde às perguntas, guarda as tuas escolhas e gera um link para os amigos adivinharem!</p>
       <div id="lastResultBox" class="box hidden"></div>
-      <button class="btn" onclick="startQuiz()">🎯 Fazer Quiz & Gerar Desafio</button>
+      <button type="button" class="btn" id="btnStartQuiz">🎯 Fazer Quiz & Gerar Desafio</button>
     </div>
 
-    <!-- Tela 3: Responder / Adivinhar -->
     <div id="quizScreen" class="hidden">
-      <div class="q-count" id="qCounter">Pergunta 1 de 8</div>
+      <div class="q-count" id="qCounter">Pergunta 1 de 6</div>
       <div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
       <div class="question-text" id="questionText"></div>
       <div id="optionsContainer"></div>
     </div>
 
-    <!-- Tela 4: Link Gerado para o Criador -->
     <div id="resultScreen" class="hidden">
       <h1>✅ Escolhas Guardadas!</h1>
-      <p class="sub">Copia o link abaixo ou manda no WhatsApp para os teus amigos adivinharem o que escolheste:</p>
+      <p class="sub">Copia o link abaixo ou manda no WhatsApp para os teus amigos adivinharem:</p>
       <div class="box" id="challengeLinkBox"></div>
-      <button class="btn btn-copy" onclick="copyChallengeLink()">📋 Copiar Link</button>
-      <button class="btn btn-wa" onclick="shareChallengeWhatsApp()">📲 Partilhar no WhatsApp</button>
-      <button class="btn btn-sec" onclick="startQuiz()">🔄 Criar Novo Desafio</button>
+      <button type="button" class="btn btn-copy" id="btnCopyLink">📋 Copiar Link</button>
+      <button type="button" class="btn btn-wa" id="btnShareWa">📲 Partilhar no WhatsApp</button>
+      <button type="button" class="btn btn-sec" id="btnNewChallenge">🔄 Criar Novo Desafio</button>
     </div>
 
-    <!-- Tela 5: Resultado do Amigo que Tentou Adivinhar -->
     <div id="guessResultScreen" class="hidden">
       <h1 id="guessScoreTitle">Resultado!</h1>
       <p class="sub" id="guessScoreDesc"></p>
-      <button class="btn" onclick="goHomeClean()">🎮 Criar o Meu Próprio Desafio</button>
+      <button type="button" class="btn" id="btnCreateOwn">🎮 Criar o Meu Próprio Desafio</button>
     </div>
   </div>
 
@@ -290,13 +292,14 @@
 
     const QUESTIONS_PER_CHALLENGE = 6;
     let selectedAvatar = "🔮";
-    let mode = "create"; // "create" ou "guess"
+    let mode = "create";
     let activeQuestions = [];
     let currentIndex = 0;
-    let chosenAnswers = []; // índices escolhidos pelo criador
+    let chosenAnswers = [];
     let guessCorrectCount = 0;
     let creatorData = null;
     let generatedUrl = "";
+    let memoryAccount = null;
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -307,45 +310,22 @@
       return copy;
     }
 
-    document.querySelectorAll(".avatar-opt").forEach(el => {
-      el.addEventListener("click", () => {
-        document.querySelectorAll(".avatar-opt").forEach(i => i.classList.remove("selected"));
-        el.classList.add("selected");
-        selectedAvatar = el.dataset.av;
-      });
-    });
-
-    function getAccount() {
-      const raw = localStorage.getItem("aura_user_account");
-      return raw ? JSON.parse(raw) : null;
+    function readAccount() {
+      try {
+        const raw = localStorage.getItem("aura_user_account");
+        if (raw) {
+          memoryAccount = JSON.parse(raw);
+          return memoryAccount;
+        }
+      } catch (e) {}
+      return memoryAccount;
     }
 
-    function saveAccount() {
-      const name = document.getElementById("playerNameInput").value.trim();
-      if (!name) {
-        alert("Escreve o teu nome ou nick primeiro!");
-        return;
-      }
-      const existing = getAccount();
-      const acc = {
-        name,
-        avatar: selectedAvatar,
-        lastLink: existing ? existing.lastLink : ""
-      };
-      localStorage.setItem("aura_user_account", JSON.stringify(acc));
-      showHome();
-    }
-
-    function openAccountSetup() {
-      const acc = getAccount();
-      if (acc) {
-        document.getElementById("playerNameInput").value = acc.name;
-        selectedAvatar = acc.avatar;
-        document.querySelectorAll(".avatar-opt").forEach(i => {
-          i.classList.toggle("selected", i.dataset.av === acc.avatar);
-        });
-      }
-      showScreen("setupScreen");
+    function writeAccount(acc) {
+      memoryAccount = acc;
+      try {
+        localStorage.setItem("aura_user_account", JSON.stringify(acc));
+      } catch (e) {}
     }
 
     function showScreen(id) {
@@ -356,25 +336,55 @@
     }
 
     function showHome() {
-      const acc = getAccount();
-      if (!acc) {
+      const acc = readAccount();
+      if (!acc || !acc.name) {
         document.getElementById("profileBar").classList.add("hidden");
         showScreen("setupScreen");
         return;
       }
       document.getElementById("profileBar").classList.remove("hidden");
-      document.getElementById("barAvatar").textContent = acc.avatar;
+      document.getElementById("barAvatar").textContent = acc.avatar || "🔮";
       document.getElementById("barName").textContent = acc.name;
-      document.getElementById("welcomeTitle").textContent = `Olá, ${acc.name}!`;
+      document.getElementById("welcomeTitle").textContent = "Olá, " + acc.name + "!";
 
       const lastBox = document.getElementById("lastResultBox");
       if (acc.lastLink) {
         lastBox.classList.remove("hidden");
-        lastBox.innerHTML = `<b>Último link criado:</b><br>${acc.lastLink}`;
+        lastBox.innerHTML = "<b>Último link criado:</b><br>" + acc.lastLink;
       } else {
         lastBox.classList.add("hidden");
       }
       showScreen("homeScreen");
+    }
+
+    function openAccountSetup() {
+      const acc = readAccount();
+      document.getElementById("nickError").classList.add("hidden");
+      if (acc) {
+        document.getElementById("playerNameInput").value = acc.name || "";
+        selectedAvatar = acc.avatar || "🔮";
+        document.querySelectorAll(".avatar-opt").forEach(i => {
+          i.classList.toggle("selected", i.getAttribute("data-av") === selectedAvatar);
+        });
+      }
+      showScreen("setupScreen");
+    }
+
+    function saveAccount() {
+      const input = document.getElementById("playerNameInput");
+      const name = (input.value || "").trim();
+      if (!name) {
+        document.getElementById("nickError").classList.remove("hidden");
+        return;
+      }
+      document.getElementById("nickError").classList.add("hidden");
+      const existing = readAccount();
+      writeAccount({
+        name: name,
+        avatar: selectedAvatar,
+        lastLink: existing && existing.lastLink ? existing.lastLink : ""
+      });
+      showHome();
     }
 
     function startQuiz() {
@@ -389,28 +399,178 @@
     function renderQuestion() {
       const item = activeQuestions[currentIndex];
       const total = activeQuestions.length;
-      document.getElementById("progressBar").style.width = `${(currentIndex / total) * 100}%`;
+      document.getElementById("progressBar").style.width = ((currentIndex / total) * 100) + "%";
 
       if (mode === "create") {
-        document.getElementById("qCounter").textContent = `Tua escolha ${currentIndex + 1} de ${total}`;
-        document.getElementById("questionText").textContent = item.q;
+        document.getElementById("qCounter").textContent = "Tua escolha " + (currentIndex + 1) + " de " + total;
       } else {
-        document.getElementById("qCounter").textContent = `Adivinha a escolha de ${creatorData.name} (${currentIndex + 1}/${total})`;
-        document.getElementById("questionText").textContent = item.q;
+        document.getElementById("qCounter").textContent = "Adivinha a escolha de " + creatorData.name + " (" + (currentIndex + 1) + "/" + total + ")";
       }
+      document.getElementById("questionText").textContent = item.q;
 
       const container = document.getElementById("optionsContainer");
       container.innerHTML = "";
 
       item.opts.forEach((optText, idx) => {
         const btn = document.createElement("button");
+        btn.type = "button";
         btn.className = "option";
         btn.textContent = optText;
-        btn.onclick = () => handleOptionClick(idx, btn, container);
+        btn.addEventListener("click", function() {
+          handleOptionClick(idx, btn, container);
+        });
         container.appendChild(btn);
       });
     }
 
     function handleOptionClick(idx, clickedBtn, container) {
       if (mode === "create") {
-        chosenAnswers.push(
+        chosenAnswers.push(idx);
+        currentIndex++;
+        if (currentIndex < activeQuestions.length) {
+          renderQuestion();
+        } else {
+          generateChallengeLink();
+        }
+      } else {
+        const allBtns = container.querySelectorAll(".option");
+        allBtns.forEach(b => b.disabled = true);
+
+        const targetIdx = creatorData.answers[currentIndex];
+        if (idx === targetIdx) {
+          clickedBtn.classList.add("correct");
+          guessCorrectCount++;
+        } else {
+          clickedBtn.classList.add("wrong");
+          if (allBtns[targetIdx]) {
+            allBtns[targetIdx].classList.add("correct");
+          }
+        }
+
+        setTimeout(function() {
+          currentIndex++;
+          if (currentIndex < activeQuestions.length) {
+            renderQuestion();
+          } else {
+            showGuessResult();
+          }
+        }, 750);
+      }
+    }
+
+    function generateChallengeLink() {
+      const acc = readAccount();
+      const payload = {
+        name: acc && acc.name ? acc.name : "Amigo",
+        avatar: acc && acc.avatar ? acc.avatar : "🔮",
+        qIds: activeQuestions.map(q => allQuestions.indexOf(q)),
+        answers: chosenAnswers
+      };
+
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      const baseUrl = window.location.origin + window.location.pathname;
+      generatedUrl = baseUrl + "?desafio=" + encodeURIComponent(encoded);
+
+      if (acc) {
+        acc.lastLink = generatedUrl;
+        writeAccount(acc);
+      }
+
+      document.getElementById("challengeLinkBox").textContent = generatedUrl;
+      showScreen("resultScreen");
+    }
+
+    function copyChallengeLink() {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(generatedUrl).catch(fallbackCopy);
+      } else {
+        fallbackCopy();
+      }
+      const btn = document.getElementById("btnCopyLink");
+      btn.textContent = "✅ Link Copiado!";
+      setTimeout(() => { btn.textContent = "📋 Copiar Link"; }, 2000);
+    }
+
+    function fallbackCopy() {
+      const temp = document.createElement("textarea");
+      temp.value = generatedUrl;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+    }
+
+    function shareChallengeWhatsApp() {
+      const acc = readAccount();
+      const nome = acc && acc.name ? acc.name : "Eu";
+      const msg = "🎯 *" + nome + "* guardou as suas escolhas no Teste de Aura!\nAdivinha o que ele(a) escolheu abrindo este link:\n" + generatedUrl;
+      window.location.href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    }
+
+    function showGuessResult() {
+      const total = activeQuestions.length;
+      document.getElementById("guessScoreTitle").textContent = guessCorrectCount + " de " + total + " acertos!";
+      document.getElementById("guessScoreDesc").textContent =
+        "Tu acertaste " + guessCorrectCount + " das escolhas de " + (creatorData.avatar || "🔮") + " " + creatorData.name + ". Queres criar o teu desafio agora?";
+      showScreen("guessResultScreen");
+    }
+
+    function goHomeClean() {
+      try {
+        window.history.replaceState({}, document.title, window.location.pathname);
+      } catch (e) {}
+      mode = "create";
+      showHome();
+    }
+
+    function bindEvents() {
+      document.querySelectorAll(".avatar-opt").forEach(el => {
+        el.addEventListener("click", function() {
+          document.querySelectorAll(".avatar-opt").forEach(i => i.classList.remove("selected"));
+          el.classList.add("selected");
+          selectedAvatar = el.getAttribute("data-av");
+        });
+      });
+
+      document.getElementById("btnSaveAccount").addEventListener("click", saveAccount);
+      document.getElementById("btnEditAccount").addEventListener("click", openAccountSetup);
+      document.getElementById("btnStartQuiz").addEventListener("click", startQuiz);
+      document.getElementById("btnCopyLink").addEventListener("click", copyChallengeLink);
+      document.getElementById("btnShareWa").addEventListener("click", shareChallengeWhatsApp);
+      document.getElementById("btnNewChallenge").addEventListener("click", startQuiz);
+      document.getElementById("btnCreateOwn").addEventListener("click", goHomeClean);
+    }
+
+    function checkIncomingChallenge() {
+      const params = new URLSearchParams(window.location.search);
+      const rawDesafio = params.get("desafio");
+      if (!rawDesafio) {
+        showHome();
+        return;
+      }
+
+      try {
+        const decoded = JSON.parse(decodeURIComponent(escape(atob(rawDesafio))));
+        if (!decoded || !Array.isArray(decoded.qIds) || !Array.isArray(decoded.answers)) {
+          showHome();
+          return;
+        }
+        creatorData = decoded;
+        mode = "guess";
+        currentIndex = 0;
+        guessCorrectCount = 0;
+        activeQuestions = decoded.qIds.map(i => allQuestions[i]).filter(Boolean);
+
+        document.getElementById("profileBar").classList.add("hidden");
+        showScreen("quizScreen");
+        renderQuestion();
+      } catch (e) {
+        showHome();
+      }
+    }
+
+    bindEvents();
+    checkIncomingChallenge();
+  </script>
+</body>
+</html>
