@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Teste de Aura</title>
+  <title>Teste de Aura & Desafio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
     body {
@@ -46,22 +46,22 @@
       cursor: pointer;
     }
     h1 {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       text-align: center;
       background: linear-gradient(90deg, #67e8f9, #e879f9, #fde047);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       margin-bottom: 10px;
     }
-    p.sub { text-align: center; color: #cbd5e1; font-size: 0.95rem; margin-bottom: 20px; line-height: 1.4; }
+    p.sub { text-align: center; color: #cbd5e1; font-size: 0.93rem; margin-bottom: 18px; line-height: 1.4; }
     input[type="text"] {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border-radius: 12px;
       border: 1px solid rgba(255,255,255,0.25);
       background: rgba(0,0,0,0.35);
       color: #fff;
-      font-size: 1rem;
+      font-size: 0.95rem;
       margin-bottom: 14px;
       outline: none;
     }
@@ -73,38 +73,32 @@
       border-radius: 12px;
       background: rgba(255,255,255,0.07);
       border: 2px solid transparent;
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       cursor: pointer;
     }
     .avatar-opt.selected { border-color: #38bdf8; background: rgba(56, 189, 248, 0.18); }
     .btn {
       width: 100%;
-      padding: 14px;
+      padding: 13px;
       border: none;
       border-radius: 14px;
-      font-size: 1rem;
+      font-size: 0.98rem;
       font-weight: 700;
       cursor: pointer;
       background: linear-gradient(135deg, #38bdf8, #a855f7);
       color: #fff;
-      transition: transform 0.15s;
+      margin-top: 8px;
     }
-    .btn:active { transform: scale(0.98); }
-    .btn-wa {
-      background: linear-gradient(135deg, #22c55e, #16a34a);
-      margin-top: 12px;
-    }
-    .btn-sec {
-      background: rgba(255,255,255,0.1);
-      margin-top: 10px;
-    }
+    .btn-wa { background: linear-gradient(135deg, #22c55e, #16a34a); }
+    .btn-copy { background: linear-gradient(135deg, #f59e0b, #ea580c); }
+    .btn-sec { background: rgba(255,255,255,0.1); }
     .progress-wrap {
       width: 100%;
       height: 8px;
       background: rgba(255,255,255,0.1);
       border-radius: 10px;
       overflow: hidden;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
     .progress-fill {
       height: 100%;
@@ -113,36 +107,30 @@
       transition: width 0.3s ease;
     }
     .q-count { font-size: 0.82rem; color: #94a3b8; margin-bottom: 6px; }
-    .question-text { font-size: 1.15rem; font-weight: 600; margin-bottom: 16px; line-height: 1.35; }
+    .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 14px; line-height: 1.35; }
     .option {
       width: 100%;
       text-align: left;
-      padding: 13px 15px;
-      margin-bottom: 10px;
+      padding: 12px 14px;
+      margin-bottom: 9px;
       border-radius: 13px;
       border: 1px solid rgba(255,255,255,0.15);
       background: rgba(255,255,255,0.06);
       color: #fff;
-      font-size: 0.95rem;
+      font-size: 0.93rem;
       cursor: pointer;
     }
-    .option:active { background: rgba(168, 85, 247, 0.35); border-color: #c084fc; }
-    .aura-badge {
-      text-align: center;
-      padding: 18px;
-      border-radius: 16px;
-      background: rgba(255,255,255,0.08);
-      margin: 14px 0;
-    }
-    .aura-title { font-size: 1.45rem; font-weight: 800; margin: 6px 0; }
-    .stats-box {
-      font-size: 0.85rem;
-      color: #cbd5e1;
-      background: rgba(0,0,0,0.25);
-      padding: 10px;
-      border-radius: 10px;
-      margin-top: 10px;
-      text-align: center;
+    .option.correct { background: rgba(34, 197, 94, 0.28); border-color: #4ade80; }
+    .option.wrong { background: rgba(239, 68, 68, 0.28); border-color: #f87171; }
+    .box {
+      background: rgba(0,0,0,0.28);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 14px;
+      margin: 12px 0;
+      font-size: 0.88rem;
+      line-height: 1.45;
+      word-break: break-all;
     }
     .hidden { display: none; }
   </style>
@@ -157,9 +145,10 @@
       <button class="edit-btn" onclick="openAccountSetup()">Conta</button>
     </div>
 
+    <!-- Tela 1: Conta -->
     <div id="setupScreen">
       <h1>✨ Sua Conta Aura</h1>
-      <p class="sub">Coloca o teu nome e escolhe o teu símbolo para guardar o teu progresso neste app.</p>
+      <p class="sub">Cria o teu perfil para guardar as tuas escolhas e desafiar os teus amigos.</p>
       <input type="text" id="playerNameInput" placeholder="Escreve o teu nome ou nick..." maxlength="22" />
       <div class="avatars" id="avatarList">
         <div class="avatar-opt selected" data-av="🔮">🔮</div>
@@ -168,286 +157,146 @@
         <div class="avatar-opt" data-av="👑">👑</div>
         <div class="avatar-opt" data-av="🐺">🐺</div>
       </div>
-      <button class="btn" onclick="saveAccount()">Entrar na Minha Conta</button>
+      <button class="btn" onclick="saveAccount()">Entrar</button>
     </div>
 
+    <!-- Tela 2: Início -->
     <div id="homeScreen" class="hidden">
-      <h1 id="welcomeTitle">Bem-vindo!</h1>
-      <p class="sub">Cada partida sorteia perguntas diferentes para testar a tua aura.</p>
-      <div id="lastResultBox" class="stats-box hidden"></div>
-      <br />
-      <button class="btn" onclick="startQuiz()">Começar Teste de Aura</button>
+      <h1 id="welcomeTitle">Olá!</h1>
+      <p class="sub">Responde às perguntas, guarda as tuas escolhas e gera um link para os amigos tentarem adivinhar!</p>
+      <div id="lastResultBox" class="box hidden"></div>
+      <button class="btn" onclick="startQuiz()">🎯 Fazer Quiz & Gerar Desafio</button>
     </div>
 
+    <!-- Tela 3: Responder / Adivinhar -->
     <div id="quizScreen" class="hidden">
-      <div class="q-count" id="qCounter">Pergunta 1 de 12</div>
+      <div class="q-count" id="qCounter">Pergunta 1 de 8</div>
       <div class="progress-wrap"><div class="progress-fill" id="progressBar"></div></div>
       <div class="question-text" id="questionText"></div>
       <div id="optionsContainer"></div>
     </div>
 
+    <!-- Tela 4: Link Gerado para o Criador -->
     <div id="resultScreen" class="hidden">
-      <h1 id="resultUserTitle">Resultado de ...</h1>
-      <div class="aura-badge">
-        <div id="auraEmoji" style="font-size: 2.6rem;">✨</div>
-        <div class="aura-title" id="auraName">Aura Cósmica</div>
-        <p id="auraDesc" style="color: #e2e8f0; font-size: 0.93rem; line-height: 1.45;"></p>
-      </div>
-      <div class="stats-box" id="pointsSummary"></div>
-      <button class="btn btn-wa" onclick="shareWhatsApp()">📲 Partilhar no WhatsApp</button>
-      <button class="btn btn-sec" onclick="startQuiz()">🔄 Novo Sorteio & Jogar</button>
+      <h1>✅ Escolhas Guardadas!</h1>
+      <p class="sub">Copia o link abaixo ou manda no WhatsApp para os teus amigos adivinharem o que escolheste:</p>
+      <div class="box" id="challengeLinkBox"></div>
+      <button class="btn btn-copy" onclick="copyChallengeLink()">📋 Copiar Link</button>
+      <button class="btn btn-wa" onclick="shareChallengeWhatsApp()">📲 Partilhar no WhatsApp</button>
+      <button class="btn btn-sec" onclick="startQuiz()">🔄 Criar Novo Desafio</button>
+    </div>
+
+    <!-- Tela 5: Resultado do Amigo que Tentou Adivinhar -->
+    <div id="guessResultScreen" class="hidden">
+      <h1 id="guessScoreTitle">Resultado!</h1>
+      <p class="sub" id="guessScoreDesc"></p>
+      <button class="btn" onclick="goHomeClean()">🎮 Criar o Meu Próprio Desafio</button>
     </div>
   </div>
 
   <script>
     const allQuestions = [
       {
-        q: "Quando entras numa sala cheia de pessoas, o que acontece naturalmente?",
+        q: "Quando entras numa sala cheia de pessoas, o que fazes primeiro?",
         opts: [
-          { text: "Observo tudo em silêncio antes de falar com alguém", type: "misterio" },
-          { text: "Puxo assunto e deixo o ambiente mais animado", type: "solar" },
-          { text: "Vou direto ao que fui fazer sem perder tempo", type: "fogo" },
-          { text: "Sinto logo quem está bem ou mal ali dentro", type: "cosmica" }
+          "Observo tudo em silêncio antes de falar",
+          "Puxo conversa e animo o ambiente",
+          "Vou direto ao assunto sem perder tempo",
+          "Reparo na energia e no clima do lugar"
         ]
       },
       {
-        q: "Se alguém tenta provocar-te numa discussão, qual é a tua reação?",
+        q: "Qual horário do dia combina mais contigo?",
         opts: [
-          { text: "Dou um sorriso calmo e deixo a pessoa falar sozinha", type: "misterio" },
-          { text: "Respondo na hora com firmeza e sem recuar", type: "fogo" },
-          { text: "Quebro o clima com humor para evitar stress", type: "solar" },
-          { text: "Analiso o motivo por trás da atitude da pessoa", type: "cosmica" }
+          "Madrugada calma e silenciosa",
+          "Manhã cheia de luz e energia",
+          "Fim de tarde e pôr do sol",
+          "Qualquer hora em que haja ação"
         ]
       },
       {
-        q: "Qual horário do dia combina mais com a tua energia?",
+        q: "Se ganhasses um poder especial hoje, qual escolherias?",
         opts: [
-          { text: "Madrugada silenciosa, quando tudo está calmo", type: "misterio" },
-          { text: "Manhã cheia de sol e movimento", type: "solar" },
-          { text: "Fim de tarde ou pôr do sol", type: "cosmica" },
-          { text: "Qualquer hora em que haja um desafio", type: "fogo" }
+          "Ler intenções e prever movimentos",
+          "Velocidade e raios",
+          "Curar e renovar energias",
+          "Viajar entre dimensões e sonhos"
         ]
       },
       {
-        q: "Num trabalho ou jogo em equipa, qual papel assumes?",
+        q: "Qual elemento combina mais contigo?",
         opts: [
-          { text: "O estrategista que pensa nos detalhes ocultos", type: "misterio" },
-          { text: "O líder que toma decisões rápidas", type: "fogo" },
-          { text: "O motivador que mantém todos unidos", type: "solar" },
-          { text: "O criativo que traz ideias fora da caixa", type: "cosmica" }
+          "Sombra e luar",
+          "Fogo e relâmpago",
+          "Luz solar e vento",
+          "Água profunda e estrelas"
         ]
       },
       {
-        q: "O que mais irrita a tua aura?",
+        q: "Num grupo de amigos, qual é o teu papel?",
         opts: [
-          { text: "Falsidade e pessoas que falam demais sem agir", type: "fogo" },
-          { text: "Barulho desnecessário e falta de privacidade", type: "misterio" },
-          { text: "Ambiente pesado e gente reclamando de tudo", type: "solar" },
-          { text: "Falta de empatia ou mente fechada", type: "cosmica" }
+          "O estrategista que observa tudo",
+          "O que toma a frente e resolve",
+          "O que faz todo mundo rir",
+          "O conselheiro que ouve a sério"
         ]
       },
       {
-        q: "Se ganhasse um poder especial hoje, qual escolherias?",
+        q: "Como reages quando algo dá errado de repente?",
         opts: [
-          { text: "Ler intenções e prever movimentos", type: "misterio" },
-          { text: "Controlar raios e velocidade extrema", type: "fogo" },
-          { text: "Curar e renovar a energia das pessoas", type: "solar" },
-          { text: "Viajar entre dimensões e sonhos", type: "cosmica" }
+          "Mudo o plano em silêncio",
+          "Encaro de frente e resolvo logo",
+          "Levo na boa e improviso",
+          "Penso no motivo por trás daquilo"
         ]
       },
       {
-        q: "Como os teus amigos costumam descrever-te?",
+        q: "Qual destas cores te chama mais atenção agora?",
         opts: [
-          { text: "Imprevisível e difícil de decifrar", type: "misterio" },
-          { text: "Intenso, leal e protetor", type: "fogo" },
-          { text: "Boa vibe, engraçado e acessível", type: "solar" },
-          { text: "Profundo, conselheiro e intuitivo", type: "cosmica" }
+          "Preto ou roxo escuro",
+          "Vermelho vivo ou dourado",
+          "Amarelo ou azul-celeste",
+          "Lilás ou prata"
         ]
       },
       {
-        q: "Diante de uma escolha arriscada, tu:",
+        q: "O que mais recarrega as tuas energias?",
         opts: [
-          { text: "Calculas os riscos em silêncio e ages no momento certo", type: "misterio" },
-          { text: "Vais com tudo porque quem não arrisca não vence", type: "fogo" },
-          { text: "Confias que no final tudo vai dar certo", type: "solar" },
-          { text: "Segues a tua intuição acima de qualquer lógica", type: "cosmica" }
+          "Ficar sozinho no meu canto",
+          "Jogar, treinar ou competir",
+          "Estar com amigos e música",
+          "Descansar e pensar na vida"
         ]
       },
       {
-        q: "Qual elemento representa melhor o teu interior?",
+        q: "Se o teu dia fosse um cenário, qual seria?",
         opts: [
-          { text: "Sombra e luar", type: "misterio" },
-          { text: "Fogo e relâmpago", type: "fogo" },
-          { text: "Luz solar e vento", type: "solar" },
-          { text: "Água profunda e estrelas", type: "cosmica" }
+          "Cidade à noite com luzes de néon",
+          "Arena antes de um grande duelo",
+          "Praia ensolarada com som alto",
+          "Céu estrelado acima das nuvens"
         ]
       },
       {
-        q: "Quando estás sozinho a ouvir música, o que sentes?",
+        q: "Qual destas frases combina mais contigo?",
         opts: [
-          { text: "Parece que estou dentro de um filme ou anime", type: "misterio" },
-          { text: "Vontade de treinar, conquistar algo ou agir", type: "fogo" },
-          { text: "Alegria leve e vontade de dançar ou cantar", type: "solar" },
-          { text: "Conexão profunda com pensamentos e memórias", type: "cosmica" }
-        ]
-      },
-      {
-        q: "O que mais valorizas numa amizade verdadeira?",
-        opts: [
-          { text: "Lealdade absoluta mesmo na ausência", type: "fogo" },
-          { text: "Respeito pelo espaço e confiança sem cobranças", type: "misterio" },
-          { text: "Rir junto até nos piores dias", type: "solar" },
-          { text: "Conversas sinceras sobre a vida", type: "cosmica" }
-        ]
-      },
-      {
-        q: "Qual frase define melhor a tua aura?",
-        opts: [
-          { text: "“Nem todo poder precisa fazer barulho.”", type: "misterio" },
-          { text: "“Se é para entrar, eu entro para vencer.”", type: "fogo" },
-          { text: "“Onde eu chego, a energia muda para melhor.”", type: "solar" },
-          { text: "“Vejo além do que os olhos mostram.”", type: "cosmica" }
-        ]
-      },
-      {
-        q: "Se o teu dia fosse um cenário de jogo ou filme, qual seria?",
-        opts: [
-          { text: "Uma cidade chuvosa à noite com luzes de néon", type: "misterio" },
-          { text: "Uma arena antes da batalha final", type: "fogo" },
-          { text: "Uma praia ensolarada com música alta", type: "solar" },
-          { text: "Um céu estrelado acima das nuvens", type: "cosmica" }
-        ]
-      },
-      {
-        q: "Como lidas com um plano que deu errado de repente?",
-        opts: [
-          { text: "Mudo a rota em silêncio e crio um plano B", type: "misterio" },
-          { text: "Encaro de frente e resolvo na marra", type: "fogo" },
-          { text: "Dou risada e improviso com o que tenho", type: "solar" },
-          { text: "Busco o aprendizado oculto por trás daquilo", type: "cosmica" }
-        ]
-      },
-      {
-        q: "O que as pessoas costumam notar primeiro em ti?",
-        opts: [
-          { text: "O olhar sério e a postura tranquila", type: "misterio" },
-          { text: "A presença forte e a confiança", type: "fogo" },
-          { text: "O sorriso e a facilidade de conversar", type: "solar" },
-          { text: "O jeito diferente e fora do padrão", type: "cosmica" }
-        ]
-      },
-      {
-        q: "Numa festa ou encontro, onde é mais provável encontrarem-te?",
-        opts: [
-          { text: "Num canto mais calmo observando o movimento", type: "misterio" },
-          { text: "No centro das conversas marcantes ou disputas", type: "fogo" },
-          { text: "A conversar com todo o mundo e puxar risos", type: "solar" },
-          { text: "Numa conversa profunda com alguém especial", type: "cosmica" }
-        ]
-      },
-      {
-        q: "Qual destas cores puxa mais a tua atenção agora?",
-        opts: [
-          { text: "Preto ou roxo escuro", type: "misterio" },
-          { text: "Vermelho vivo ou dourado", type: "fogo" },
-          { text: "Amarelo brilhante ou azul-celeste", type: "solar" },
-          { text: "Lilás, índigo ou prata", type: "cosmica" }
-        ]
-      },
-      {
-        q: "Quando alguém te pede um conselho, o que costumas dizer?",
-        opts: [
-          { text: "Algo curto, direto e que faz a pessoa pensar", type: "misterio" },
-          { text: "“Levanta a cabeça, toma atitude e resolve isso.”", type: "fogo" },
-          { text: "“Calma, vai ficar tudo bem, bora focar no bom.”", type: "solar" },
-          { text: "Ajudo a enxergar os dois lados da situação", type: "cosmica" }
-        ]
-      },
-      {
-        q: "Qual destas situações te dá mais adrenalina?",
-        opts: [
-          { text: "Guardar um segredo ou preparar uma surpresa", type: "misterio" },
-          { text: "Competir e provar do que sou capaz", type: "fogo" },
-          { text: "Conhecer lugares e pessoas novas", type: "solar" },
-          { text: "Descobrir algo misterioso ou profundo", type: "cosmica" }
-        ]
-      },
-      {
-        q: "Se pudesses escolher uma trilha sonora para a tua chegada:",
-        opts: [
-          { text: "Batida grave, lenta e cheia de suspense", type: "misterio" },
-          { text: "Som épico, intenso e acelerado", type: "fogo" },
-          { text: "Batida alegre, vibrante e contagiante", type: "solar" },
-          { text: "Melodia espacial, suave e envolvente", type: "cosmica" }
-        ]
-      },
-      {
-        q: "O que fazes quando precisas recarregar as energias?",
-        opts: [
-          { text: "Fico sozinho no meu canto sem falar com ninguém", type: "misterio" },
-          { text: "Treino, jogo ou faço algo que gaste energia", type: "fogo" },
-          { text: "Saio com amigos ou ouço músicas animadas", type: "solar" },
-          { text: "Durmo, penso na vida ou crio algo", type: "cosmica" }
-        ]
-      },
-      {
-        q: "Qual destas qualidades tens mais orgulho de ter?",
-        opts: [
-          { text: "Autocontrole e frieza nos momentos tensos", type: "misterio" },
-          { text: "Coragem e lealdade inabalável", type: "fogo" },
-          { text: "Carisma e capacidade de animar os outros", type: "solar" },
-          { text: "Sensibilidade e visão além do óbvio", type: "cosmica" }
-        ]
-      },
-      {
-        q: "Se alguém subestima o teu potencial, tu:",
-        opts: [
-          { text: "Não discuto; deixo os resultados falarem depois", type: "misterio" },
-          { text: "Mostro na hora que estão enganados", type: "fogo" },
-          { text: "Levo na boa e sigo o meu caminho feliz", type: "solar" },
-          { text: "Sorrio, porque sei coisas que eles não sabem", type: "cosmica" }
-        ]
-      },
-      {
-        q: "Para encerrar o sorteio de hoje: o que mais te move?",
-        opts: [
-          { text: "Domínio próprio e estratégia", type: "misterio" },
-          { text: "Conquista e superação", type: "fogo" },
-          { text: "Conexão e alegria de viver", type: "solar" },
-          { text: "Propósito, mistério e evolução", type: "cosmica" }
+          "Nem todo poder precisa fazer barulho",
+          "Se é para entrar, eu entro para vencer",
+          "Onde eu chego, o clima muda para melhor",
+          "Vejo além do que parece óbvio"
         ]
       }
     ];
 
-    const resultsData = {
-      misterio: {
-        emoji: "🌑",
-        title: "Aura Sombria & Estratégica",
-        desc: "Tens uma presença magnética e silenciosa. Observas mais do que falas, és difícil de manipular e ages sempre com precisão."
-      },
-      fogo: {
-        emoji: "🔥",
-        title: "Aura Carmesim de Impacto",
-        desc: "A tua energia é forte, direta e impossível de ignorar. Tens espírito de liderança, coragem para agir e proteges quem está contigo."
-      },
-      solar: {
-        emoji: "☀️",
-        title: "Aura Dourada Radiante",
-        desc: "Irradias carisma, leveza e confiança. Tens o dom natural de atrair pessoas e transformar qualquer ambiente pesado."
-      },
-      cosmica: {
-        emoji: "🔮",
-        title: "Aura Violeta Cósmica",
-        desc: "Tens uma intuição fora do comum, criatividade elevada e uma mente profunda que enxerga detalhes que ninguém mais nota."
-      }
-    };
-
-    const QUESTIONS_PER_GAME = 12;
+    const QUESTIONS_PER_CHALLENGE = 6;
     let selectedAvatar = "🔮";
-    let sessionQuestions = [];
-    let currentQ = 0;
-    let scores = { misterio: 0, fogo: 0, solar: 0, cosmica: 0 };
-    let lastAuraTitle = "";
+    let mode = "create"; // "create" ou "guess"
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let chosenAnswers = []; // índices escolhidos pelo criador
+    let guessCorrectCount = 0;
+    let creatorData = null;
+    let generatedUrl = "";
 
     function shuffleArray(arr) {
       const copy = [...arr];
@@ -478,14 +327,13 @@
         return;
       }
       const existing = getAccount();
-      const account = {
-        name: name,
+      const acc = {
+        name,
         avatar: selectedAvatar,
-        gamesPlayed: existing ? existing.gamesPlayed : 0,
-        lastAura: existing ? existing.lastAura : ""
+        lastLink: existing ? existing.lastLink : ""
       };
-      localStorage.setItem("aura_user_account", JSON.stringify(account));
-      loadApp();
+      localStorage.setItem("aura_user_account", JSON.stringify(acc));
+      showHome();
     }
 
     function openAccountSetup() {
@@ -501,13 +349,13 @@
     }
 
     function showScreen(id) {
-      ["setupScreen", "homeScreen", "quizScreen", "resultScreen"].forEach(s => {
+      ["setupScreen", "homeScreen", "quizScreen", "resultScreen", "guessResultScreen"].forEach(s => {
         document.getElementById(s).classList.add("hidden");
       });
       document.getElementById(id).classList.remove("hidden");
     }
 
-    function loadApp() {
+    function showHome() {
       const acc = getAccount();
       if (!acc) {
         document.getElementById("profileBar").classList.add("hidden");
@@ -519,89 +367,50 @@
       document.getElementById("barName").textContent = acc.name;
       document.getElementById("welcomeTitle").textContent = `Olá, ${acc.name}!`;
 
-      const box = document.getElementById("lastResultBox");
-      if (acc.lastAura) {
-        box.classList.remove("hidden");
-        box.innerHTML = `Partidas jogadas: <b>${acc.gamesPlayed}</b><br>Última aura: <b>${acc.lastAura}</b>`;
+      const lastBox = document.getElementById("lastResultBox");
+      if (acc.lastLink) {
+        lastBox.classList.remove("hidden");
+        lastBox.innerHTML = `<b>Último link criado:</b><br>${acc.lastLink}`;
       } else {
-        box.classList.add("hidden");
+        lastBox.classList.add("hidden");
       }
       showScreen("homeScreen");
     }
 
     function startQuiz() {
-      currentQ = 0;
-      scores = { misterio: 0, fogo: 0, solar: 0, cosmica: 0 };
-      sessionQuestions = shuffleArray(allQuestions)
-        .slice(0, QUESTIONS_PER_GAME)
-        .map(item => ({
-          q: item.q,
-          opts: shuffleArray(item.opts)
-        }));
-
+      mode = "create";
+      currentIndex = 0;
+      chosenAnswers = [];
+      activeQuestions = shuffleArray(allQuestions).slice(0, QUESTIONS_PER_CHALLENGE);
       showScreen("quizScreen");
       renderQuestion();
     }
 
     function renderQuestion() {
-      const item = sessionQuestions[currentQ];
-      document.getElementById("qCounter").textContent = `Pergunta ${currentQ + 1} de ${sessionQuestions.length}`;
-      document.getElementById("progressBar").style.width = `${(currentQ / sessionQuestions.length) * 100}%`;
-      document.getElementById("questionText").textContent = `${currentQ + 1}. ${item.q}`;
+      const item = activeQuestions[currentIndex];
+      const total = activeQuestions.length;
+      document.getElementById("progressBar").style.width = `${(currentIndex / total) * 100}%`;
+
+      if (mode === "create") {
+        document.getElementById("qCounter").textContent = `Tua escolha ${currentIndex + 1} de ${total}`;
+        document.getElementById("questionText").textContent = item.q;
+      } else {
+        document.getElementById("qCounter").textContent = `Adivinha a escolha de ${creatorData.name} (${currentIndex + 1}/${total})`;
+        document.getElementById("questionText").textContent = item.q;
+      }
 
       const container = document.getElementById("optionsContainer");
       container.innerHTML = "";
-      item.opts.forEach(opt => {
+
+      item.opts.forEach((optText, idx) => {
         const btn = document.createElement("button");
         btn.className = "option";
-        btn.textContent = opt.text;
-        btn.onclick = () => {
-          scores[opt.type]++;
-          currentQ++;
-          if (currentQ < sessionQuestions.length) {
-            renderQuestion();
-          } else {
-            finishQuiz();
-          }
-        };
+        btn.textContent = optText;
+        btn.onclick = () => handleOptionClick(idx, btn, container);
         container.appendChild(btn);
       });
     }
 
-    function finishQuiz() {
-      const acc = getAccount();
-      let winner = "cosmica";
-      let max = -1;
-      for (const k in scores) {
-        if (scores[k] > max) {
-          max = scores[k];
-          winner = k;
-        }
-      }
-      const res = resultsData[winner];
-      lastAuraTitle = res.title;
-
-      acc.gamesPlayed = (acc.gamesPlayed || 0) + 1;
-      acc.lastAura = `${res.emoji} ${res.title}`;
-      localStorage.setItem("aura_user_account", JSON.stringify(acc));
-
-      document.getElementById("resultUserTitle").textContent = `${acc.avatar} Aura de ${acc.name}`;
-      document.getElementById("auraEmoji").textContent = res.emoji;
-      document.getElementById("auraName").textContent = res.title;
-      document.getElementById("auraDesc").textContent = res.desc;
-      document.getElementById("pointsSummary").innerHTML = `Conta: <b>${acc.name}</b> • Testes concluídos: <b>${acc.gamesPlayed}</b>`;
-      showScreen("resultScreen");
-    }
-
-    function shareWhatsApp() {
-      const acc = getAccount();
-      const nome = acc ? acc.name : "Alguém";
-      const texto = `✨ Eu, *${nome}*, fiz o Teste de Aura e o meu resultado foi: *${lastAuraTitle}*!\n\nDescobre qual é a tua aura também:\nhttps://geniosilencioso10-del.github.io/quiz-aura/`;
-      const url = "https://wa.me/?text=" + encodeURIComponent(texto);
-      window.location.href = url;
-    }
-
-    loadApp();
-  </script>
-</body>
-</html>
+    function handleOptionClick(idx, clickedBtn, container) {
+      if (mode === "create") {
+        chosenAnswers.push(
