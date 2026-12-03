@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz: Qual é a sua Aura?</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, sans-serif; }
+    body {
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      color: #ffffff;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      border-radius: 20px;
+      padding: 28px 22px;
+      width: 100%;
+      max-width: 400px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    h1 { font-size: 1.6rem; margin-bottom: 10px; color: #f8fafc; }
+    p { font-size: 0.95rem; color: #cbd5e1; margin-bottom: 22px; line-height: 1.5; }
+    .progress-bar {
+      width: 100%;
+      height: 6px;
+      background: rgba(255,255,255,0.15);
+      border-radius: 10px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+      transition: width 0.3s ease;
+    }
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 12px;
+      border: none;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      text-align: left;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:hover { background: rgba(79, 172, 254, 0.35); }
+    .btn-primary {
+      background: linear-gradient(90deg, #00f2fe, #4facfe);
+      color: #0f172a;
+      text-align: center;
+      font-size: 1rem;
+      margin-top: 10px;
+    }
+    .btn-whatsapp {
+      background: #25D366;
+      color: #0f172a;
+      text-align: center;
+      font-weight: bold;
+    }
+    .hidden { display: none; }
+    .badge {
+      display: inline-block;
+      background: rgba(0, 242, 254, 0.2);
+      color: #00f2fe;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+      margin-bottom: 12px;
+    }
+    .ad-space {
+      margin-top: 18px;
+      padding: 12px;
+      border: 1px dashed rgba(255,255,255,0.25);
+      border-radius: 10px;
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TELA 1: INÍCIO -->
+  <div class="card" id="start-screen">
+    <span class="badge">TESTE VIRAL</span>
+    <h1>Qual é o seu Nível de Aura e Personalidade?</h1>
+    <p>Responda a 4 perguntas rápidas e descubra qual energia você transmite para as pessoas ao seu redor.</p>
+    <button class="btn btn-primary" onclick="startQuiz()">Começar Agora</button>
+    <div class="ad-space">Espaço reservado para Banner de Anúncio</div>
+  </div>
+
+  <!-- TELA 2: PERGUNTAS -->
+  <div class="card hidden" id="quiz-screen">
+    <div class="progress-bar"><div class="progress" id="progress"></div></div>
+    <h1 id="question-text">Pergunta</h1>
+    <div id="options-container"></div>
+  </div>
+
+  <!-- TELA 3: RESULTADO -->
+  <div class="card hidden" id="result-screen">
+    <span class="badge">SEU RESULTADO</span>
+    <h1 id="result-title">Título</h1>
+    <p id="result-desc">Descrição</p>
+    <button class="btn btn-whatsapp" onclick="shareWhatsApp()">Compartilhar no WhatsApp</button>
+    <button class="btn" style="text-align:center;" onclick="restartQuiz()">Refazer Teste</button>
+    <div class="ad-space">Espaço reservado para Banner de Anúncio</div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        q: "1. Quando você entra em um lugar cheio de gente, o que costuma fazer?",
+        options: [
+          { text: "Observo tudo em silêncio antes de agir", points: 3 },
+          { text: "Cumprimento todos e puxo assunto", points: 2 },
+          { text: "Fico no meu canto mexendo no celular", points: 1 }
+        ]
+      },
+      {
+        q: "2. Como você reage diante de um problema difícil?",
+        options: [
+          { text: "Mantenho a calma e traço uma estratégia", points: 3 },
+          { text: "Peço ajuda ou opinião de amigos", points: 2 },
+          { text: "Fico estressado na hora, mas depois resolvo", points: 1 }
+        ]
+      },
+      {
+        q: "3. Qual dessas qualidades mais combina com você?",
+        options: [
+          { text: "Mistério e inteligência", points: 3 },
+          { text: "Carisma e bom humor", points: 2 },
+          { text: "Lealdade e sinceridade", points: 1 }
+        ]
+      },
+      {
+        q: "4. Qual horário do dia você sente mais energia?",
+        options: [
+          { text: "De madrugada, quando tudo está calmo", points: 3 },
+          { text: "À tarde, com movimento e sol", points: 2 },
+          { text: "De manhã bem cedo", points: 1 }
+        ]
+      }
+    ];
+
+    let currentQ = 0;
+    let totalScore = 0;
+    let finalTitle = "";
+
+    function startQuiz() {
+      document.getElementById("start-screen").classList.add("hidden");
+      document.getElementById("quiz-screen").classList.remove("hidden");
+      showQuestion();
+    }
+
+    function showQuestion() {
+      const qData = questions[currentQ];
+      document.getElementById("question-text").innerText = qData.q;
+      document.getElementById("progress").style.width = ((currentQ / questions.length) * 100) + "%";
+      
+      const container = document.getElementById("options-container");
+      container.innerHTML = "";
+      
+      qData.options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.className = "btn";
+        btn.innerText = opt.text;
+        btn.onclick = () => selectOption(opt.points);
+        container.appendChild(btn);
+      });
+    }
+
+    function selectOption(pts) {
+      totalScore += pts;
+      currentQ++;
+      if (currentQ < questions.length) {
+        showQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function showResult() {
+      document.getElementById("quiz-screen").classList.add("hidden");
+      document.getElementById("result-screen").classList.remove("hidden");
+      
+      let desc = "";
+      if (totalScore >= 10) {
+        finalTitle = "Aura Suprema (+10.000)";
+        desc = "Você tem uma presença marcante e misteriosa. As pessoas respeitam sua postura calma e estratégica.";
+      } else if (totalScore >= 7) {
+        finalTitle = "Aura Magnética (+5.000)";
+        desc = "Você atrai boas energias naturalmente. Seu carisma faz com que todos gostem de estar por perto.";
+      } else {
+        finalTitle = "Aura Autêntica (+2.500)";
+        desc = "Você não precisa fingir ser quem não é. Sua sinceridade e paz interior são suas maiores forças.";
+      }
+      
+      document.getElementById("result-title").innerText = finalTitle;
+      document.getElementById("result-desc").innerText = desc;
+    }
+
+    function shareWhatsApp() {
+      const text = `Fiz o Teste de Aura e meu resultado foi: *${finalTitle}*! Descubra o seu também: ${window.location.href}`;
+      window.open(`https://api.whatsapp.com/send?text=${encodeURIComponent(text)}`, "_blank");
+    }
+
+    function restartQuiz() {
+      currentQ = 0;
+      totalScore = 0;
+      document.getElementById("result-screen").classList.add("hidden");
+      document.getElementById("start-screen").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
